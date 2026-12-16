@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+        <title>TSUKI MATCHA</title>
+
+        <!-- BOOTSTRAP CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+        <!-- GOOGLE FONTS -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+            rel="stylesheet" />
+
+        <!-- FONT AWESOME -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+        <style>
+
+            /* GENERAL */
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: 'Montserrat', sans-serif;
+                color: #222;
+            }
+
+            /* ANNOUNCEMENT BAR */
+            .announcement {
+                background: #46634a;
+                color: white;
+                height: 40px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 0 5%;
+                font-size: 13px;
+            }
+
+            .announcement p {
+                margin: 0;
+            }
+                .announcement-arrow {
+                background: transparent;
+                border: none;
+                outline: none;
+                color: white;
+                font-size: 16px;
+                cursor: pointer;
+                padding: 0 10px;
+            }
+
+            .announcement-arrow:hover {
+                color: #d5dfd4;
+            }
+
+            /* NAVIGATION BAR */
+            .navbar {
+                height: 95px;
+                background: white;
+                padding: 0 5%;
+            }
+
+            .navbar .container-fluid {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+                /* Active navigation link */
+            .navbar-nav .nav-link.active {
+                color: #292b27 !important;
+                font-weight: 700 !important;
+            }
+
+            /* LOGO */
+            .logo {
+                text-decoration: none;
+                color: #555;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .logo-symbol {
+                font-size: 48px;
+                line-height: 1;
+            }
+
+            .logo small {
+                font-size: 8px;
+                letter-spacing: 1px;
+            }
+
+            /* NAV LINKS */
+            .navbar-collapse {
+                flex-grow: 0;
+                margin-left: auto;
+            }
+
+            .navbar-nav {
+                display: flex;
+                align-items: center;
+                gap: 25px;
+            }
+
+            .navbar-nav .nav-link {
+                font-size: 12px;
+                font-weight: 400;
+                color: #555;
+                white-space: nowrap;
+            }
+
+            .navbar-nav .nav-link:hover,
+            .navbar-nav .nav-link.active {
+                color: #46634a;
+            }
+
+            /* NAV ICONS */
+            .nav-icons {
+                display: flex;
+                align-items: center;
+                gap: 22px;
+                margin-left: 35px;
+            }
+
+            .nav-icons a {
+                color: #222;
+                font-size: 19px;
+                text-decoration: none;
+            }
+
+            /* HERO CAROUSEL */
+            .hero {
+                position: relative;
+            }
+
+            .hero .carousel-item {
+                height: 635px;
+                position: relative;
+            }
+
+            .hero .carousel-item img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+            .hero-overlay {
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(
+                    90deg,
+                    rgba(248,247,239,0.95) 0%,
+                    rgba(248,247,239,0.78) 30%,
+                    rgba(248,247,239,0.1) 65%,
+                    transparent 100%
+                );
+            }
+
+            /* HERO TEXT */
+            .hero-content {
+                position: absolute;
+                top: 0;
+                left: 0;
+                height: 100%;
+                width: 100%;
+                display: flex;
+                align-items: center;
+                padding-left: 9%;
+            }
+
+            .hero-text {
+                max-width: 460px;
+            }
+
+            .hero-text .subtitle {
+                font-family: 'Playfair Display', serif;
+                font-size: 15px;
+                letter-spacing: 5px;
+                color: #263f2d;
+                margin-bottom: 15px;
+            }
+
+            .hero-text h1 {
+                font-family: 'Playfair Display', serif;
+                font-size: 62px;
+                font-weight: 700;
+                line-height: 1.1;
+                color: #23402c;
+                margin-bottom: 20px;
+            }
+
+            .hero-text p {
+                font-size: 16px;
+                line-height: 1.6;
+                color: #666;
+            }
+
+            /* CAROUSEL ARROWS */
+            .carousel-control-prev,
+            .carousel-control-next {
+                width: 7%;
+            }
+
+            .carousel-control-prev-icon,
+            .carousel-control-next-icon {
+                width: 35px;
+                height: 35px;
+            }
+
+            /* CAROUSEL INDICATORS */
+            .carousel-indicators {
+                margin-bottom: 20px;
+                gap: 8px; /
+            }
+
+            .carousel-indicators button {
+                width: 9px !important;
+                height: 9px !important;
+                border-radius: 50% !important;
+                border: none !important;
+                background-color: #8c8c8c !important;
+                opacity: 0.75 !important;
+                margin: 0 !important;
+                transition: all 0.35s ease;
+            }
+
+            .carousel-indicators button.active {
+                width: 34px !important;
+                border-radius: 10px !important;
+                background-color: #595959 !important;
+                opacity: 1 !important;
+            }
+            /* BEST SELLER */
+            .products-section {
+                padding: 65px 3%;
+            }
+
+            .section-title {
+                font-size: 28px;
+                font-weight: 700;
+            }
+
+            .view-all {
+                background: #46634a;
+                color: white;
+                border-radius: 30px;
+                padding: 12px 35px;
+                font-size: 12px;
+                text-decoration: none;
+            }
+
+            .view-all:hover {
+                background: #304936;
+                color: white;
+            }
+
+            /* PRODUCT CARD */
+            .product-card {
+                background: #ced9d0;
+                border: none;
+                border-radius: 6px;
+                padding: 12px;
+                height: 100%;
+            }
+
+            .product-card img {
+                width: 100%;
+                height: 230px;
+                object-fit: cover;
+                border-radius: 3px;
+            }
+
+            .product-card .card-body {
+                padding: 14px 0 0;
+            }
+
+            .product-name {
+                font-size: 14px;
+                font-weight: 500;
+            }
+
+            .product-price {
+                font-size: 13px;
+                font-weight: 700;
+            }
+
+            .add-cart {
+                background: #46634a;
+                color: white;
+                border: none;
+                border-radius: 30px;
+                width: 100%;
+                padding: 11px;
+                font-size: 11px;
+            }
+
+            .add-cart:hover {
+                background: #304936;
+                color: white;
+            }
+
+            /* MATCHA CAMPAIGN */
+            .campaign {
+                width: 100%;
+                height: auto;
+                padding: 0;
+            }
+
+            .campaign img {
+                width: 100%;
+                height: auto;
+                display: block;
+            }
+            /* OUR STORY */
+            .story {
+                text-align: center;
+                padding: 70px 20px 80px;
+            }
+
+            .story h5 {
+                font-size: 14px;
+                font-weight: 700;
+                margin-bottom: 18px;
+            }
+
+            .story h3 {
+                font-size: 17px;
+                font-weight: 700;
+                margin-bottom: 15px;
+            }
+
+            .story p {
+                font-size: 12px;
+                color: #777;
+            }
+
+            /* FOOTER */
+            footer {
+                background: #46634a;
+                color: white;
+                text-align: center;
+                padding: 45px 15px;
+            }
+
+            footer .copyright {
+                font-size: 15px;
+                margin-bottom: 8px;
+            }
+
+            .footer-links {
+                font-size: 12px;
+                color: #c4d0c4;
+            }
+
+            .footer-links a {
+                color: #c4d0c4;
+                text-decoration: none;
+                margin: 0 5px;
+            }
+
+            .social-icons {
+                margin-top: 15px;
+            }
+
+            .social-icons a {
+                color: white;
+                font-size: 22px;
+                margin: 0 5px;
+            }
+
+            /* RESPONSIVE */
+            @media (max-width: 991px) {
+
+                .navbar {
+                    height: auto;
+                    min-height: 85px;
+                }
+
+                .navbar-collapse {
+                    margin-left: 0;
+                    background: white;
+                    padding: 15px;
+                }
+
+                .navbar-nav {
+                    align-items: flex-start;
+                    gap: 8px;
+                }
+
+                .nav-icons {
+                    margin-left: auto;
+                    margin-right: 15px;
+                }
+
+                .hero .carousel-item {
+                    height: 520px;
+                }
+
+                .hero-text h1 {
+                    font-size: 43px;
+                }
+            }
+
+            @media (max-width: 576px) {
+
+                .hero .carousel-item {
+                    height: 480px;
+                }
+
+                .hero-text {
+                    max-width: 300px;
+                }
+
+                .hero-text h1 {
+                    font-size: 37px;
+                }
+
+                .hero-text p {
+                    font-size: 13px;
+                }
+
+                .hero-overlay {
+                    background: rgba(248,247,239,0.7);
+                }
+
+                .product-card img {
+                    height: 220px;
+                }
+
+                .footer-links a {
+                    display: inline-block;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+        <!-- ANNOUNCEMENT BAR -->
+        <div class="announcement">
+            <button type="button" class="announcement-arrow" id="prevAnnouncement">❮</button>
+
+            <p id="announcementText">First time order 10% discount</p>
+
+            <button type="button" class="announcement-arrow" id="nextAnnouncement">❯</button>
+        </div>
+
+        <!-- NAVIGATION BAR -->
+        <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid">
+                <!-- LOGO -->
+                <a href="index.html" class="logo">
+                    <img
+                        src="img/IMG_1680.JPG"
+                        alt="Tsuki Matcha"
+                        style="
+                            width: 80px !important;
+                            height: 75px !important;
+                            max-width: 80px !important;
+                            object-fit: contain;
+                            display: block;
+                        " />
+                </a>
+
+                <!-- NAV LINKS -->
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="index.html">Home</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="products.html">Products</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="guide.html">How to use</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="about.html">About us</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact.html">Contact Us</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="Faq.html">FAQ</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- ICONS & MOBILE TOGGLE -->
+                <div class="nav-icons">
+                    <button
+                        class="navbar-toggler border-0 p-0 shadow-none"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainNav"
+                        aria-controls="mainNav"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                     <a href="#" aria-label="Search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </a>
+
+                    <a href="Account.html"><i class="fa-regular fa-circle-user"></i></a>
+
+                    <a href="Cart.html"><i class="fa-solid fa-cart-shopping"></i></a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- HERO CAROUSEL -->
+        <section id="home" class="hero">
+            <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="7000">
+                <div class="carousel-inner">
+                    <!-- SLIDE 1 -->
+                    <div class="carousel-item active">
+                        <img src="img/carousel1.jpeg" alt="Tsuki Matcha" />
+
+                        <div class="hero-overlay"></div>
+
+                        <div class="hero-content">
+                            <div class="hero-text">
+                                <div class="subtitle">TSUKI MATCHA</div>
+
+                                <h1>The Art of<br />Ceremonial Matcha</h1>
+
+                                <p>
+                                    Authentic, stone-ground Uji matcha of the highest quality. Experience the rich,
+                                    velvety taste and calm, focused energy of Japan's finest tea rituals.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SLIDE 2 -->
+                    <div class="carousel-item">
+                        <img src="img/carousel2.jpeg" alt="Japanese Tea" />
+
+                        <div class="hero-overlay"></div>
+
+                        <div class="hero-content">
+                            <div class="hero-text">
+                                <div class="subtitle">A MOMENT OF STILLNESS</div>
+
+                                <h1>Slow Down.<br />Sip With<br />Intention.</h1>
+
+                                <p>
+                                    Bring a little quiet into your everyday ritual with carefully selected Japanese
+                                    matcha.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SLIDE 3 -->
+                    <div class="carousel-item">
+                        <img src="img/carousel3.jpeg" alt="Matcha Ritual" />
+
+                        <div class="hero-overlay"></div>
+
+                        <div class="hero-content">
+                            <div class="hero-text">
+                                <div class="subtitle">PURE. SIMPLE. TIMELESS.</div>
+
+                                <h1>Your Daily<br />Matcha Ritual</h1>
+
+                                <p>Discover the delicate balance of flavour, craft and mindful living.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LEFT ARROW -->
+                <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+
+                <!-- RIGHT ARROW -->
+                <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+
+                <!-- INDICATORS -->
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+
+                    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+
+                    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- BEST SELLER -->
+        <section class="products-section" id="products">
+            <div class="container-fluid">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="section-title">Best Seller</h2>
+
+                    <a href="products.html" class="view-all">View all</a>
+                </div>
+
+                <div class="row g-3">
+                    <!-- PRODUCT 1 -->
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <div class="card product-card">
+                            <img
+                                src="img/Minimalist%20Tsuki%20Matcha%20Pouches.png"
+                                class="card-img-top"
+                                alt="Uji Matcha" />
+
+                            <div class="card-body">
+                                <h5 class="product-name">UJI / Matcha Powder</h5>
+
+                                <p class="product-price">from RM28.90</p>
+
+                                <button class="btn add-cart">Add to cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PRODUCT 2 -->
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <div class="card product-card">
+                            <img
+                                src="img/Minimalist%20Hojicha%20Tea%20Pouch%20Trio.png"
+                                class="card-img-top"
+                                alt="Hojicha Powder" />
+
+                            <div class="card-body">
+                                <h5 class="product-name">MINO / Hōjicha Powder</h5>
+
+                                <p class="product-price">from RM25.90</p>
+
+                                <button class="btn add-cart">Add to cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PRODUCT 3 -->
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <div class="card product-card">
+                            <img
+                                src="img/Tsuki%20Matcha%20Capsule%20Still%20Life.png"
+                                class="card-img-top"
+                                alt="Matcha Capsules" />
+
+                            <div class="card-body">
+                                <h5 class="product-name">MATCHA CAPSULES</h5>
+
+                                <p class="product-price">RM28.90</p>
+
+                                <button class="btn add-cart">Add to cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CAMPAIGN -->
+        <section class="campaign" id="campaign-banner">
+            <div>
+                <img src="img/footerabove.jpeg" alt="Matcha Campaign" />
+            </div>
+        </section>
+
+        <!-- OUR STORY -->
+        <section class="story" id="story">
+            <h5>OUR STORY</h5>
+
+            <h3>Craftsmanship Under the Quiet Moon.</h3>
+
+            <p>Bringing the pure, unhurried ritual of Uji tea fields into your modern daily routine.</p>
+        </section>
+
+        <!-- FOOTER -->
+        <footer id="footer">
+            <p class="copyright">COPYRIGHT © 2026 TSUKI MATCHA. ALL RIGHTS RESERVED</p>
+
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a> · <a href="#">Terms of Service</a> ·
+                <a href="#">Refund & Return Policy</a>
+            </div>
+
+            <div class="social-icons">
+                <a href="#"><i class="fa-brands fa-square-facebook"></i></a>
+
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </footer>
+
+        <!-- BOOTSTRAP JAVASCRIPT -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- ANNOUNCEMENT SLIDER -->
+        <script>
+            const announcements = [
+                "First time order 10% discount",
+                "Enjoy free shipping for purchase over RM90!",
+                "Discover the art of Japanese Matcha"
+            ];
+
+            let currentAnnouncement = 0;
+
+            const announcementText = document.getElementById("announcementText");
+
+            document.getElementById("nextAnnouncement").addEventListener("click", function () {
+                currentAnnouncement++;
+
+                if (currentAnnouncement >= announcements.length) {
+                    currentAnnouncement = 0;
+                }
+
+                announcementText.textContent = announcements[currentAnnouncement];
+            });
+
+            document.getElementById("prevAnnouncement").addEventListener("click", function () {
+                currentAnnouncement--;
+
+                if (currentAnnouncement < 0) {
+                    currentAnnouncement = announcements.length - 1;
+                }
+
+                announcementText.textContent = announcements[currentAnnouncement];
+            });
+
+            /* AUTO CHANGE EVERY 3 SECONDS */
+
+            setInterval(function () {
+                currentAnnouncement++;
+
+                if (currentAnnouncement >= announcements.length) {
+                    currentAnnouncement = 0;
+                }
+
+                announcementText.textContent = announcements[currentAnnouncement];
+            }, 3000);
+        </script>
+    </body>
+</html>

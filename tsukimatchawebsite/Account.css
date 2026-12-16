@@ -1,0 +1,329 @@
+.navbar {
+    background-color: #ffffff;
+}
+
+.announcement-bar {
+    background-color: #476347;
+    color: white;
+    text-align: center;
+}
+
+.announcement-bar .carousel-item {
+    padding: 8px 0;
+}
+
+.announcement-bar p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* Smaller announcement arrows */
+.announcement-bar .carousel-control-prev-icon,
+.announcement-bar .carousel-control-next-icon {
+    width: 15px;
+    height: 15px;
+}
+
+/* NAVIGATION BAR */
+.navbar {
+    height: 95px;
+    background: white;
+    padding: 0 5%;
+    z-index: 1000;
+}
+
+.navbar .container-fluid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* LOGO */
+.logo {
+    text-decoration: none;
+    color: #555;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* NAV LINKS */
+.navbar-collapse {
+    flex-grow: 0;
+    margin-left: auto;
+}
+
+.navbar-nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.navbar-nav .nav-link {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    color: #555;
+    white-space: nowrap;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #46634a;
+}
+
+/* ACTIVE PAGE */
+.navbar-nav .nav-link.active {
+    color: #46634a;
+    font-weight: 600;
+}
+
+/* NAV ICONS */
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-left: 35px;
+}
+
+.nav-icons a {
+    color: #222;
+    font-size: 19px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+
+.nav-icons a:hover {
+    color: #46634a;
+}
+
+.navbar-toggler {
+    border: 0;
+    box-shadow: none !important;
+}
+
+.navbar-toggler:focus {
+    box-shadow: none !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 991px) {
+
+    .navbar {
+        height: auto;
+        min-height: 85px;
+    }
+
+    .navbar-collapse {
+        margin-left: 0;
+        background: white;
+        padding: 15px;
+    }
+
+    .navbar-nav {
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .nav-icons {
+        margin-left: auto;
+        margin-right: 15px;
+    }
+}
+
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-left: 35px;
+}
+
+.nav-icons a {
+    color: #222 !important;
+    font-size: 19px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-icons i {
+    display: inline-block;
+    font-family: "Font Awesome 6 Free";
+    font-style: normal;
+}
+
+/* FOOTER */
+footer {
+    background: #46634a;
+    color: white;
+    text-align: center;
+    padding: 45px 15px;
+}
+
+footer .copyright {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.footer-links {
+    font-size: 12px;
+    color: #c4d0c4;
+}
+
+.footer-links a {
+    color: #c4d0c4;
+    text-decoration: none;
+    margin: 0 5px;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+.social-icons {
+    margin-top: 15px;
+}
+
+.social-icons a {
+    color: white;
+    font-size: 22px;
+    margin: 0 5px;
+}
+
+
+/* =====================================
+   NAVBAR - MATCH HOMEPAGE
+===================================== */
+
+.navbar.navbar-expand-lg {
+    width: 100% !important;
+    height: 113px !important;
+    min-height: 113px !important;
+    padding: 0 5% !important;
+    background-color: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.navbar.navbar-expand-lg .container-fluid {
+    width: 100% !important;
+    max-width: none !important;
+    height: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+}
+
+/* LOGO */
+
+.navbar .logo {
+    display: flex !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.navbar .logo img {
+    width: 80px !important;
+    height: 90px !important;
+    max-width: 80px !important;
+    object-fit: contain !important;
+    display: block !important;
+}
+
+/* NAVIGATION LINKS */
+
+.navbar .navbar-collapse {
+    flex-grow: 0 !important;
+    margin-left: auto !important;
+}
+
+.navbar .navbar-nav {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 35px !important;
+}
+
+.navbar .navbar-nav .nav-link {
+    padding: 0 !important;
+    font-family: 'Montserrat', sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    color: #555555 !important;
+    white-space: nowrap !important;
+    text-decoration: none !important;
+}
+
+.navbar .navbar-nav .nav-link:hover {
+    color: #46634a !important;
+}
+
+/* NAVIGATION ICONS */
+
+.navbar .nav-icons {
+    display: flex !important;
+    align-items: center !important;
+    gap: 27px !important;
+    margin-left: 45px !important;
+    flex-shrink: 0 !important;
+}
+
+.navbar .nav-icons a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: #222222 !important;
+    font-size: 23px !important;
+    padding: 0 !important;
+    text-decoration: none !important;
+}
+
+.navbar .nav-icons a:hover {
+    color: #46634a !important;
+}
+
+/* MOBILE */
+
+@media (max-width: 991px) {
+
+    .navbar.navbar-expand-lg {
+        height: auto !important;
+        min-height: 95px !important;
+    }
+
+    .navbar .navbar-collapse {
+        margin-left: 0 !important;
+        width: 100% !important;
+        background: white !important;
+        padding: 15px !important;
+    }
+
+    .navbar .navbar-nav {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 15px !important;
+    }
+
+    .navbar .nav-icons {
+        margin-left: auto !important;
+        gap: 20px !important;
+    }
+
+    .navbar .nav-icons .navbar-toggler {
+        display: block !important;
+    }
+}
+
+.navbar .navbar-nav .nav-link {
+    font-size: 12px !important;
+}
+
+.navbar .nav-icons a {
+    font-size: 19px !important;
+}

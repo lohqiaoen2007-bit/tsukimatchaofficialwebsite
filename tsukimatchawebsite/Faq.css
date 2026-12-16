@@ -1,0 +1,115 @@
+.navbar {
+    background-color: #ffffff;
+}
+
+.announcement-bar {
+    background-color: #476347;
+    color: white;
+    text-align: center;
+}
+
+.announcement-bar .carousel-item {
+    padding: 8px 0;
+}
+
+.announcement-bar p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* Smaller announcement arrows */
+.announcement-bar .carousel-control-prev-icon,
+.announcement-bar .carousel-control-next-icon {
+    width: 15px;
+    height: 15px;
+}
+
+/* Navbar Icons */
+.navbar-nav .nav-link i {
+    font-size: 22px;
+    color: #000000;
+}
+
+/* Icon Hover */
+.navbar-nav .nav-link:hover i {
+    color: #777777;
+}
+
+/* Navbar alignment */
+.navbar .row {
+    align-items: center;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    padding: 0;
+}
+
+.navbar-brand img {
+    width: 100px;
+    height: 50px;
+    object-fit: contain;
+    display: block;
+}
+
+.navbar .offcanvas-body {
+    display: flex;
+    align-items: center;
+}
+
+.navbar .navbar-nav {
+    align-items: center;
+}
+
+.navbar .nav-link {
+    white-space: nowrap;
+}
+
+@media (min-width: 992px) {
+    .navbar .row {
+        display: flex;
+        flex-wrap: nowrap;
+    }
+
+    .navbar .row > div:first-child {
+        width: 25%;
+    }
+
+    .navbar .row > div:last-child {
+        width: 75%;
+    }
+
+    .navbar .navbar-nav {
+        flex-wrap: nowrap;
+        gap: 5px;
+    }
+
+    .navbar .nav-link {
+        white-space: nowrap;
+        font-size: 14px;
+        padding-left: 5px;
+        padding-right: 5px;
+    }
+}
+
+.navbar .nav-link {
+    font-size: 16px;
+}
+
+h1 {
+    font-size: 40px;
+    font-weight: bold;
+    margin-top: 50px;
+    margin-bottom: 90px;
+}
+
+h2 {
+    font-size: 32px;
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
+
+h3 {
+    font-size: 16px;
+}

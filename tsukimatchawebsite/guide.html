@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>How to Use | Tsuki Matcha</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+    <!-- Original Custom CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Shared Navbar and Footer Styling -->
+    <style>
+      /* ANNOUNCEMENT BAR */
+      .announcement {
+        background: #46634a;
+        color: white;
+        height: 40px;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 5%;
+        font-size: 13px;
+      }
+
+      .announcement p {
+        margin: 0;
+      }
+
+      .announcement-arrow {
+        background: transparent;
+        border: none;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        padding: 0 10px;
+      }
+
+      .announcement-arrow:hover {
+        color: #d5dfd4;
+      }
+
+      /* NAVBAR */
+      .navbar {
+        min-height: 95px;
+        background: white;
+        padding: 0 5%;
+      }
+
+      .navbar .container-fluid {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .navbar .logo {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+      }
+
+      .navbar .logo img {
+        width: 80px;
+        height: 75px;
+        object-fit: contain;
+      }
+
+      .navbar-collapse {
+        flex-grow: 0;
+        margin-left: auto;
+      }
+
+      .navbar-nav {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+      }
+
+      .navbar-nav .nav-link {
+        font-size: 12px;
+        font-weight: 400;
+        color: #555;
+        white-space: nowrap;
+        transition: color 0.2s ease;
+      }
+
+      .navbar-nav .nav-link:hover {
+        color: #46634a;
+      }
+
+      .navbar-nav .nav-link.active {
+        color: #292b27 !important;
+        font-weight: 700 !important;
+      }
+
+      /* NAVBAR ICONS */
+      .nav-icons {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        margin-left: 35px;
+      }
+
+      .nav-icons a {
+        color: #222;
+        font-size: 19px;
+        text-decoration: none;
+      }
+
+      .nav-icons a:hover {
+        color: #46634a;
+      }
+
+      .nav-icons .navbar-toggler {
+        display: none;
+      }
+
+      /* FOOTER */
+      .site-footer {
+        background: #46634a;
+        color: white;
+        text-align: center;
+        padding: 45px 15px;
+        width: 100%;
+      }
+
+      .site-footer .container {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .site-footer .row {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        margin: 0;
+      }
+
+      .site-footer .copyright {
+        width: 100%;
+        font-size: 15px;
+        margin-bottom: 8px;
+        text-align: center;
+      }
+
+      .site-footer .policies {
+        width: 100%;
+        font-size: 12px;
+        color: #c4d0c4;
+        text-align: center;
+      }
+
+      .site-footer .policies a {
+        color: #c4d0c4;
+        text-decoration: none;
+        margin: 0 5px;
+      }
+
+      .site-footer .policies a:hover {
+        color: white;
+      }
+
+      .site-footer .socials {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 15px;
+        text-align: center;
+      }
+
+      .site-footer .socials a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 22px;
+        margin: 0 8px;
+        text-decoration: none;
+      }
+
+      .site-footer .socials a:hover {
+        opacity: 0.8;
+      }
+
+      /* RESPONSIVE FOOTER */
+      @media (max-width: 576px) {
+        .site-footer .copyright {
+          font-size: 12px;
+        }
+
+        .site-footer .policies {
+          font-size: 11px;
+        }
+      }
+
+      /* RESPONSIVE NAVBAR */
+      @media (max-width: 991px) {
+        .navbar {
+          height: auto;
+          min-height: 85px;
+        }
+
+        .navbar .container-fluid {
+          flex-wrap: wrap;
+        }
+
+        .navbar-collapse {
+          margin-left: 0;
+          background: white;
+          padding: 15px;
+          width: 100%;
+          order: 3;
+        }
+
+        .navbar-nav {
+          align-items: flex-start;
+          gap: 8px;
+        }
+
+        .nav-icons {
+          margin-left: auto;
+          margin-right: 15px;
+        }
+
+        .nav-icons .navbar-toggler {
+          display: block;
+        }
+      }
+
+      /* RESPONSIVE FOOTER */
+      @media (max-width: 576px) {
+        .site-footer .copyright {
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement">
+      <button type="button" class="announcement-arrow" id="prevAnnouncement">❮</button>
+
+      <p id="announcementText">First time order 10% discount</p>
+
+      <button type="button" class="announcement-arrow" id="nextAnnouncement">❯</button>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg">
+      <div class="container-fluid">
+        <!-- LOGO -->
+        <a class="logo" href="index.html">
+          <img src="img/IMG_1680.JPG" alt="Tsuki Matcha Logo" />
+        </a>
+
+        <!-- NAV LINKS -->
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="products.html">Products</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link active" href="guide.html">How to Use</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About Us</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact Us</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="faq.html">FAQ</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- ICONS -->
+        <div class="nav-icons">
+          <button
+            class="navbar-toggler border-0 p-0 shadow-none"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNav"
+            aria-controls="mainNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+            <a href="#" aria-label="Search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </a>
+          <a href="Account.html" aria-label="Account">
+            <i class="fa-regular fa-circle-user"></i>
+          </a>
+
+          <a href="Cart.html" aria-label="Shopping cart">
+            <i class="fa-solid fa-cart-shopping"></i>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ORIGINAL GUIDE CONTENT -->
+    <main class="guide-page">
+      <!-- HERO SECTION -->
+      <section class="guide-hero container">
+        <div class="row align-items-center g-4">
+          <!-- LEFT: IMAGE -->
+          <div class="col-12 col-lg-6">
+            <img class="guide-hero-image img-fluid w-100" src="images/img3.jpeg" alt="Making matcha" />
+          </div>
+
+          <!-- RIGHT: TEXT -->
+          <div class="col-12 col-lg-6">
+            <div class="guide-hero-content">
+              <h1>How to make a matcha latte</h1>
+
+              <div class="pill-links">
+                <a href="#hot">Hot Latte</a>
+                <a href="#iced">Iced Latte</a>
+                <a href="#capsule">Capsules</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RATIO SECTION -->
+      <section class="ratio-section container">
+        <div class="text-center">
+          <div class="eyebrow">BEFORE YOU START</div>
+
+          <h2>The golden matcha latte ratio</h2>
+        </div>
+
+        <!-- Bootstrap Grid System -->
+        <div class="row g-4 ratio-grid">
+          <div class="col-12 col-md-6 col-lg-3">
+            <div class="ratio-item h-100">
+              <h3>MATCHA</h3>
+              <strong>1 tsp (2g)</strong>
+              <p>Preferably ceremonial grade matcha for a smooth taste.</p>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-3">
+            <div class="ratio-item h-100">
+              <h3>WATER</h3>
+              <strong>2 oz</strong>
+              <p>70–80°C, not boiling.</p>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-3">
+            <div class="ratio-item h-100">
+              <h3>MILK</h3>
+              <strong>6–8 oz</strong>
+              <p>Steamed or cold. Any milk works well.</p>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-3">
+            <div class="ratio-item h-100">
+              <h3>SWEETENER</h3>
+              <strong>1–2 tsp</strong>
+              <p>Optional honey, maple or simple syrup.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- METHOD SECTION -->
+      <section class="method-list container">
+        <!-- HOT MATCHA -->
+        <article class="method-section py-4" id="hot">
+          <div class="row align-items-center g-4">
+            <div class="col-12 col-lg-6">
+              <div class="method-copy">
+                <div class="eyebrow">METHOD 1 · TRADITIONAL</div>
+
+                <h2>Hot Matcha Latte</h2>
+
+                <p>
+                  The classic matcha green tea latte. Whisk matcha with hot (not boiling) water to a smooth concentrate,
+                  then top with warm milk.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-12 col-lg-6">
+              <img class="method-image img-fluid w-100" src="images/img9.png" alt="Hot matcha latte steps" />
+            </div>
+          </div>
+        </article>
+
+        <!-- ICED MATCHA -->
+        <article class="method-section py-4" id="iced">
+          <div class="row align-items-center g-4">
+            <div class="col-12 col-lg-6 order-2 order-lg-1">
+              <img class="method-image img-fluid w-100" src="images/img7.png" alt="Iced matcha latte steps" />
+            </div>
+
+            <div class="col-12 col-lg-6 order-1 order-lg-2">
+              <div class="method-copy">
+                <div class="eyebrow">METHOD 2 · ICED</div>
+
+                <h2>Iced Matcha Latte</h2>
+
+                <p>
+                  Bright, refreshing and quick. Whisk matcha with room-temperature water first so it blends evenly into
+                  cold milk.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- CAPSULE -->
+        <article class="method-section py-4" id="capsule">
+          <div class="row align-items-center g-4">
+            <div class="col-12 col-lg-6">
+              <div class="method-copy">
+                <div class="eyebrow">METHOD 3 · CAPSULES</div>
+
+                <h2>Iced Matcha Capsule</h2>
+
+                <p>
+                  Refreshing and ready in seconds. Simply open the liquid matcha capsule, pour it into a glass, add cold
+                  water or milk, and finish with ice for a smooth, refreshing drink.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-12 col-lg-6">
+              <img class="method-image img-fluid w-100" src="images/img8.png" alt="Matcha capsule steps" />
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="row text-center">
+          <div class="col-12 copyright">COPYRIGHT © 2026 TSUKI MATCHA. ALL RIGHTS RESERVED</div>
+
+          <div class="col-12 policies">
+            <a href="#">Privacy Policy</a> · <a href="#">Terms of Service</a> ·
+            <a href="#">Refund & Return Policy</a>
+          </div>
+
+          <div class="col-12 socials">
+            <a href="#" aria-label="Facebook">
+              <i class="fa-brands fa-square-facebook"></i>
+            </a>
+
+            <a href="#" aria-label="Instagram">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- BOOTSTRAP JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- ANNOUNCEMENT SLIDER -->
+    <script>
+      const announcements = [
+        "First time order 10% discount",
+        "Enjoy free shipping for purchase over RM90!",
+        "Discover the art of Japanese Matcha"
+      ];
+
+      let currentAnnouncement = 0;
+
+      const announcementText = document.getElementById("announcementText");
+
+      function updateAnnouncement() {
+        announcementText.textContent = announcements[currentAnnouncement];
+      }
+
+      document.getElementById("nextAnnouncement").addEventListener("click", function () {
+        currentAnnouncement++;
+
+        if (currentAnnouncement >= announcements.length) {
+          currentAnnouncement = 0;
+        }
+
+        updateAnnouncement();
+      });
+
+      document.getElementById("prevAnnouncement").addEventListener("click", function () {
+        currentAnnouncement--;
+
+        if (currentAnnouncement < 0) {
+          currentAnnouncement = announcements.length - 1;
+        }
+
+        updateAnnouncement();
+      });
+
+      /* AUTO SLIDE */
+      setInterval(function () {
+        currentAnnouncement++;
+
+        if (currentAnnouncement >= announcements.length) {
+          currentAnnouncement = 0;
+        }
+
+        updateAnnouncement();
+      }, 3000);
+    </script>
+  </body>
+</html>

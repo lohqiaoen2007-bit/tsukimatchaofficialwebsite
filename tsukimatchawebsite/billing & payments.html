@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+        <title>Billing & Payments</title>
+
+        <!-- BOOTSTRAP CSS -->
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+            crossorigin="anonymous" />
+
+        <!-- BILLING & PAYMENTS CSS -->
+        <link href="billing & payments.css" rel="stylesheet" />
+
+        <!-- BOOTSTRAP ICONS -->
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
+
+        <!-- FONT AWESOME -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+        <!-- GOOGLE FONT -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
+            rel="stylesheet" />
+
+        <!-- NAVBAR & DRAWER CSS -->
+        <style>
+            /* =====================================
+           NAVBAR - MATCH HOMEPAGE
+        ===================================== */
+
+            .navbar {
+                height: 95px;
+                background: #ffffff;
+                padding: 0 5%;
+            }
+
+            .navbar .container-fluid {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .navbar-nav .nav-link.active {
+                color: #292b27 !important;
+                font-weight: 700 !important;
+            }
+
+            /* LOGO */
+
+            .navbar .logo {
+                text-decoration: none;
+                color: #555;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .navbar .logo img {
+                width: 80px;
+                height: 75px;
+                max-width: 80px;
+                object-fit: contain;
+                display: block;
+            }
+
+            /* NAVIGATION LINKS */
+
+            .navbar .navbar-collapse {
+                flex-grow: 0;
+                margin-left: auto;
+            }
+
+            .navbar .navbar-nav {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                gap: 25px;
+            }
+
+            .navbar .navbar-nav .nav-link {
+                font-family: "Montserrat", sans-serif;
+                font-size: 12px;
+                font-weight: 400;
+                color: #555;
+                white-space: nowrap;
+                text-decoration: none;
+            }
+
+            .navbar .navbar-nav .nav-link:hover,
+            .navbar .navbar-nav .nav-link.active {
+                color: #46634a;
+            }
+
+            /* NAVIGATION ICONS */
+
+            .navbar .nav-icons {
+                display: flex;
+                align-items: center;
+                gap: 22px;
+                margin-left: 35px;
+            }
+
+            .navbar .nav-icons a {
+                color: #222;
+                font-size: 19px;
+                text-decoration: none;
+            }
+
+            .navbar .nav-icons a:hover {
+                color: #46634a;
+            }
+
+            /* MOBILE NAVBAR */
+
+            @media (max-width: 991.98px) {
+                .navbar {
+                    height: auto;
+                    min-height: 85px;
+                }
+
+                .navbar .navbar-collapse {
+                    margin-left: 0;
+                    width: 100%;
+                    background: #ffffff;
+                    padding: 15px;
+                }
+
+                .navbar .navbar-nav {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 8px;
+                }
+
+                .navbar .nav-icons {
+                    margin-left: auto;
+                    margin-right: 15px;
+                }
+            }
+
+            /* =====================================
+           MOBILE / TABLET ACCOUNT DRAWER
+        ===================================== */
+
+            .account-drawer {
+                width: 260px !important;
+                background-color: #f4f4f4;
+            }
+
+            .account-drawer .nav-link {
+                font-size: 1.15rem;
+                color: #8c8c8c;
+                padding: 0.65rem 0;
+                transition: color 0.2s;
+            }
+
+            .account-drawer .nav-link:hover,
+            .account-drawer .nav-link.active {
+                color: #1f721f;
+                font-weight: 500;
+            }
+
+            .account-drawer-footer {
+                font-size: 0.75rem;
+                color: #6c757d;
+                line-height: 1.4;
+            }
+        </style>
+    </head>
+
+    <body class="billing-payments">
+        <!-- =====================================
+         TOP ANNOUNCEMENT BAR
+    ===================================== -->
+
+        <div id="announcementCarousel" class="carousel slide announcement-bar">
+            <div class="carousel-inner">
+                <div class="carousel-item">
+                    <p>Dicover the art of Japanese Matcha</p>
+                </div>
+
+                <div class="carousel-item active">
+                    <p>First time order 10% discount</p>
+                </div>
+
+                <div class="carousel-item">
+                    <p>Enjoy free shipping for purchase over RM90!</p>
+                </div>
+            </div>
+
+            <!-- PREVIOUS BUTTON -->
+
+            <button
+                class="carousel-control-prev"
+                type="button"
+                data-bs-target="#announcementCarousel"
+                data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+
+            <!-- NEXT BUTTON -->
+
+            <button
+                class="carousel-control-next"
+                type="button"
+                data-bs-target="#announcementCarousel"
+                data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+
+        <!-- =====================================
+         NAVIGATION BAR
+         MATCH HOMEPAGE
+    ===================================== -->
+
+        <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid">
+                <!-- LOGO -->
+
+                <a href="index.html" class="logo">
+                    <img src="img/IMG_1680.JPG" alt="Tsuki Matcha" />
+                </a>
+
+                <!-- NAV LINKS -->
+
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html"> Home </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="products.html"> Products </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="guide.html"> How to use </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="about.html"> About us </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact.html"> Contact Us </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="Faq.html"> FAQ </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- ICONS & MOBILE TOGGLE -->
+
+                <div class="nav-icons">
+                    <button
+                        class="navbar-toggler border-0 p-0 shadow-none"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainNav"
+                        aria-controls="mainNav"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <a href="#" aria-label="Search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </a>
+
+                    <a id="accountIconLink" href="Account.html" aria-label="Account">
+                        <i class="fa-regular fa-circle-user"></i>
+                    </a>
+
+                    <a href="Cart.html" aria-label="Cart">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- =====================================
+         MOBILE / TABLET ACCOUNT DRAWER
+    ===================================== -->
+
+        <div
+            class="offcanvas offcanvas-start account-drawer d-lg-none"
+            tabindex="-1"
+            id="accountOffcanvas"
+            aria-labelledby="accountOffcanvasLabel">
+            <div class="offcanvas-header justify-content-end pb-0">
+                <button
+                    type="button"
+                    class="btn-close shadow-none"
+                    data-bs-dismiss="offcanvas"
+                    aria-label="Close"></button>
+            </div>
+
+            <div class="offcanvas-body d-flex flex-column justify-content-between px-4 pt-2 pb-4">
+                <nav class="nav flex-column">
+                    <a class="nav-link" href="Account.html">Personal Details</a>
+                    <a class="nav-link active" href="billing & payments.html">Billing & Payments</a>
+                    <a class="nav-link" href="orderhistory.html">Order History</a>
+                    <a class="nav-link" href="coupons.html">Coupons</a>
+                </nav>
+
+                <div class="account-drawer-footer">
+                    <div>Tsuki Matcha /</div>
+                    <div>Account & Billing</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =====================================
+         BILLING & PAYMENTS CONTENT
+    ===================================== -->
+
+        <div class="container-fluid">
+            <div class="row">
+                <!-- LEFT SIDE -->
+
+                <div class="col-lg-7 col-12 p-5">
+                    <h2 class="mb-3">Cards</h2>
+
+                    <!-- EXISTING CARD -->
+
+                    <div class="card border-0 rounded-3 mb-4 p-3" style="background-color: #9cb99b; height: 290px">
+                        <h3 class="mt-3">XXXX-XXXX-XXXX-1253</h3>
+
+                        <div class="d-flex justify-content-end align-items-end flex-grow-1">
+                            <h1 class="text-primary fw-bold fst-italic mb-0">VISA</h1>
+                        </div>
+                    </div>
+
+                    <!-- ADD NEW CARD -->
+
+                    <div class="card border-0 rounded-3" style="background-color: #d0d9d1; height: 290px">
+                        <a
+                            href="#"
+                            class="text-decoration-none text-dark d-flex flex-column justify-content-center align-items-center h-100">
+                            <i class="bi bi-plus-square-fill fs-1 mb-3"></i>
+
+                            <h5 class="mb-0">Add a new card</h5>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- RIGHT SIDE (Hidden on Tablet & Mobile) -->
+
+                <div class="col-lg-5 p-5 d-none d-lg-block" style="background-color: #cbcbcb">
+                    <a href="Account.html" class="nav-link fs-3 mb-4" style="color: #9cb49c"> Personal Details </a>
+
+                    <a href="billing & payments.html" class="nav-link active fs-3 mb-4" style="color: #1f721f">
+                        Billing & Payments
+                    </a>
+
+                    <a href="orderhistory.html" class="nav-link fs-3 mb-4" style="color: #9cb49c"> Order History </a>
+
+                    <a href="coupons.html" class="nav-link fs-3 mb-4" style="color: #9cb49c"> Coupons </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- =====================================
+         FOOTER
+    ===================================== -->
+
+        <footer id="footer">
+            <p class="copyright">COPYRIGHT © 2026 TSUKI MATCHA. ALL RIGHTS RESERVED</p>
+
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a> ·
+
+                <a href="#">Terms of Service</a> ·
+
+                <a href="#">Refund & Return Policy</a>
+            </div>
+
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook">
+                    <i class="fa-brands fa-square-facebook"></i>
+                </a>
+
+                <a href="#" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+            </div>
+        </footer>
+
+        <!-- BOOTSTRAP JAVASCRIPT -->
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+
+        <script>
+            document.getElementById("accountIconLink").addEventListener("click", function (event) {
+                if (window.innerWidth < 992) {
+                    event.preventDefault();
+                    const drawerEl = document.getElementById("accountOffcanvas");
+                    const drawer = bootstrap.Offcanvas.getOrCreateInstance(drawerEl);
+                    drawer.show();
+                }
+            });
+        </script>
+    </body>
+</html>

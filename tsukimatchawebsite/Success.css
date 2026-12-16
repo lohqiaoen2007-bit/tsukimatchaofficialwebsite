@@ -1,0 +1,412 @@
+:root {
+    --green: #476347;
+    --field: #ced9ce;
+    --text: #111;
+    --muted: #8b948b;
+}
+
+* {
+    box-sizing: border-box;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #FAF9F5;
+    color: #222;
+}
+
+/* Announcement Bar */
+.announcement {
+    min-height: 41px;
+    padding: 0 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: #fff;
+    background: var(--green);
+    font-size: 14px;
+    letter-spacing: .1px;
+}
+
+.announcement button {
+    border: 0;
+    color: #fff;
+    background: transparent;
+    font-size: 24px;
+    line-height: 1;
+    padding: 2px 4px;
+}
+/* navigation */
+.navbar {
+    height: 95px;
+    background: white;
+    padding: 0 5%;
+    z-index: 1000;
+}
+
+.navbar .container-fluid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* LOGO */
+.logo {
+    text-decoration: none;
+    color: #555;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* NAV LINKS */
+.navbar-collapse {
+    flex-grow: 0;
+    margin-left: auto;
+}
+
+.navbar-nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.navbar-nav .nav-link {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    color: #555;
+    white-space: nowrap;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #46634a;
+}
+
+/* ACTIVE PAGE */
+.navbar-nav .nav-link.active {
+    color: #46634a;
+    font-weight: 600;
+}
+
+/* NAV ICONS */
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-left: 35px;
+}
+
+.nav-icons a {
+    color: #222;
+    font-size: 19px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+
+.nav-icons a:hover {
+    color: #46634a;
+}
+
+.navbar-toggler {
+    border: 0;
+    box-shadow: none !important;
+}
+
+.navbar-toggler:focus {
+    box-shadow: none !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 991px) {
+
+    .navbar {
+        height: auto;
+        min-height: 85px;
+    }
+
+    .navbar-collapse {
+        margin-left: 0;
+        background: white;
+        padding: 15px;
+    }
+
+    .navbar-nav {
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .nav-icons {
+        margin-left: auto;
+        margin-right: 15px;
+    }
+}
+
+
+/* Success Container */
+.success-container {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+}
+
+.success-card {
+    width: 100%;
+    max-width: 650px;
+    padding: 55px 40px;
+    text-align: center;
+}
+
+/* Success Icon */
+.success-icon {
+    width: 75px;
+    height: 75px;
+    background-color: #476347;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px;
+    margin: 0 auto 20px;
+}
+
+/* Text */
+.small-title {
+    color: #476347;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.success-card h1 {
+    font-size: 16px;
+    margin-bottom: 20px;
+    color: #476347;
+}
+
+
+/* Order Info */
+.order-info {
+    background-color: #EEF2EC;
+    padding: 18px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.order-info p {
+    font-size: 12px;
+    font-weight: 600;
+    color: #476347;
+}
+
+.order-info span {
+    background-color: #476347;
+    color: white;
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+/* Order Details */
+.order-details {
+    border-top: 1px solid #eeeeee;
+    border-bottom: 1px solid #eeeeee;
+    padding: 18px 0;
+    margin-bottom: 20px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 12px;
+    color: #666;
+}
+
+.detail-row strong {
+    color: #333;
+    font-weight: 600;
+}
+
+.total-row {
+    margin-bottom: 0;
+    color: #476347;
+    font-weight: 600;
+}
+
+.total-row strong {
+    color: #476347;
+    font-size: 18px;
+}
+
+/* Email Message */
+.email-message {
+    font-size: 11px;
+    color: #888;
+    margin-bottom: 25px;
+}
+
+/* Buttons */
+.continue-btn {
+    display: block;
+    background-color: #476347;
+    color: white;
+    text-decoration: none;
+    padding: 16px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.s;
+}
+
+.continue-btn:hover {
+    background-color: #354D35;
+}
+
+
+/* FOOTER */
+footer {
+    background: #46634a;
+    color: white;
+    text-align: center;
+    padding: 45px 15px;
+}
+
+footer .copyright {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.footer-links {
+    font-size: 12px;
+    color: #c4d0c4;
+}
+
+.footer-links a {
+    color: #c4d0c4;
+    text-decoration: none;
+    margin: 0 5px;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+.social-icons {
+    margin-top: 15px;
+}
+
+.social-icons a {
+    color: white;
+    font-size: 22px;
+    margin: 0 5px;
+}
+/* TABLET */
+/* 578px - 991px */
+
+@media (min-width: 578px) and (max-width: 991.98px) {
+
+    /* Navigation */
+    .navbar {
+        height: auto;
+        min-height: 85px;
+        padding: 10px 4%;
+    }
+
+    .navbar-collapse {
+        margin-left: 0;
+        background: white;
+        padding: 15px;
+    }
+
+    .navbar-nav {
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .navbar-nav .nav-link {
+        font-size: 13px;
+    }
+
+    .nav-icons {
+        margin-left: auto;
+        margin-right: 15px;
+        gap: 18px;
+    }
+
+    /* Success Container */
+    .success-container {
+        min-height: 70vh;
+        padding: 40px 30px;
+    }
+
+    .success-card {
+        max-width: 580px;
+        padding: 45px 35px;
+    }
+
+    /* Success Icon */
+    .success-icon {
+        width: 70px;
+        height: 70px;
+        font-size: 36px;
+    }
+
+    /* Text */
+    .small-title {
+        font-size: 11px;
+    }
+
+    .success-card h1 {
+        font-size: 17px;
+    }
+
+    /* Order Info */
+    .order-info {
+        padding: 16px;
+    }
+
+    .order-info p {
+        font-size: 12px;
+    }
+
+    .order-info span {
+        font-size: 10px;
+    }
+
+    /* Order Details */
+    .detail-row {
+        font-size: 12px;
+    }
+
+    .total-row strong {
+        font-size: 17px;
+    }
+
+    /* Footer */
+    footer {
+        min-height: 220px;
+        padding: 38px 20px;
+    }
+
+    .copyright {
+        font-size: 18px;
+    }
+
+    .footer-links {
+        font-size: 12px;
+    }
+
+}
